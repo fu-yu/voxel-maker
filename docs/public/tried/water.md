@@ -84,3 +84,4 @@
 
 - 前: [7. ゲームと同じ形の木を置いてみた](https://fu-yu.github.io/voxel-maker/tried/trees.html)
 - [試してみた一覧へ戻る](https://fu-yu.github.io/voxel-maker/tried/)
+- 次: [9. 自動畑と工房を作ってみた](https://fu-yu.github.io/voxel-maker/tried/farm.html)

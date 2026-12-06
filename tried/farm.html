@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ボクセル工房とは別に、マインクラフトの中で組み立てた自動の畑と工房の記録です。水で収穫し、焼き芋とパンを作り、銅のゴーレムが倉庫へ運びます。">
+<link rel="canonical" href="https://fu-yu.github.io/voxel-maker/tried/farm.html">
+<link rel="icon" href="../docs/public/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../docs/public/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ボクセル工房">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="9. 自動畑と工房を作ってみた — ボクセル工房">
+<meta property="og:description" content="ボクセル工房とは別に、マインクラフトの中で組み立てた自動の畑と工房の記録です。水で収穫し、焼き芋とパンを作り、銅のゴーレムが倉庫へ運びます。">
+<meta property="og:url" content="https://fu-yu.github.io/voxel-maker/tried/farm.html">
+<meta property="og:image" content="https://fu-yu.github.io/voxel-maker/docs/public/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ブロックを積んで作った、山と湖と木のある小さな風景。左に「ボクセル工房」の文字">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-95MYCKFBXJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-95MYCKFBXJ');
+</script>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>9. 自動畑と工房を作ってみた — マインクラフトで試してみた</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+/* layout: 1 本の読みもの。挿絵が先、文章があと。図はブロック (正方形) の単位でそろえる */
+:root {
+  --bg:#fbf4e0; --surface:#fffaf0; --fg:#3d2f24; --muted:#7a6857; --line:#e6d9bd;
+  --orange:#f08a3c; --blue:#7fa9dc; --green:#8fbf5a; --stem:#f3e6c4; --cream-block:#fff6dc;
+  --block-edge:#c96a22; --grid:#d9caa8; --accent:#c25a12; --frame:#fbf4e0;
+  --display:"Dela Gothic One","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --unit:18px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#2a211b; --surface:#35291f; --fg:#f5ead6; --muted:#c2b09a; --line:#4c3c2e;
+  --stem:#e9dab3; --cream-block:#fff6dc; --block-edge:#8a4513; --grid:#5e4c3a; --accent:#ffa862; --frame:#fbf4e0; color-scheme:dark } }
+:root[data-theme="dark"] {
+  --bg:#2a211b; --surface:#35291f; --fg:#f5ead6; --muted:#c2b09a; --line:#4c3c2e;
+  --stem:#e9dab3; --cream-block:#fff6dc; --block-edge:#8a4513; --grid:#5e4c3a; --accent:#ffa862; --frame:#fbf4e0; color-scheme:dark }
+body { background:var(--bg); color:var(--fg); font-family:var(--body); font-size:17px; line-height:1.85;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:28px 56px; }
+.page { max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:44px; }
+header { display:flex; flex-direction:column; gap:14px; }
+h1 { font-family:var(--display); font-weight:400; font-size:clamp(34px,9vw,54px); line-height:1.15; margin:0; letter-spacing:.02em; text-wrap:balance; }
+.lede { font-size:19px; margin:0; font-weight:500; }
+figure { margin:0; }
+figure img { display:block; width:100%; height:auto; border-radius:calc(var(--unit)*1); background:var(--frame); }
+figcaption { font-size:13px; color:var(--muted); margin-top:6px; }
+section { display:flex; flex-direction:column; gap:14px; }
+h2 { font-size:22px; font-weight:700; margin:0; line-height:1.4; display:flex; align-items:center; gap:10px; text-wrap:balance; }
+h2::before { content:""; width:var(--unit); height:var(--unit); background:var(--orange); flex:none; }
+h3 { font-size:15px; font-weight:700; color:var(--accent); margin:6px 0 0; letter-spacing:.06em; }
+p { margin:0; }
+ul,ol { margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:6px; }
+.scenes { list-style:none; padding:0; gap:10px; }
+.scenes li { background:var(--surface); border:1px solid var(--line); padding:12px 16px; }
+.flow { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.flow div, .shapes div { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.flow svg { width:100%; height:auto; background:var(--surface); border:1px solid var(--line); }
+.flow b, .shapes b { font-size:15px; }
+.flow span, .shapes span { font-size:14px; line-height:1.6; color:var(--muted); }
+.shapes { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.shapes svg { width:100%; height:auto; background:var(--surface); border:1px solid var(--line); padding:10px; box-sizing:border-box; }
+@media (max-width:520px) { .flow, .shapes { grid-template-columns:1fr; } .flow div, .shapes div { display:grid; grid-template-columns:120px 1fr; column-gap:14px; align-items:center; } .flow svg, .shapes svg { grid-row:span 2; } }
+ol.steps { list-style:none; padding:0; counter-reset:s; gap:10px; }
+ol.steps li { counter-increment:s; display:grid; grid-template-columns:32px 1fr; gap:12px; align-items:start; }
+ol.steps li::before { content:counter(s); font-family:var(--display); width:32px; height:32px; display:grid; place-items:center; background:var(--fg); color:var(--bg); font-size:15px; margin-top:1px; }
+.btn { font-weight:700; border:1px solid var(--line); background:var(--surface); padding:1px 8px; white-space:nowrap; }
+.caution li::marker { color:var(--accent); }
+a { color:var(--accent); overflow-wrap:anywhere; }
+dl { margin:0; display:flex; flex-direction:column; gap:10px; }
+dt { font-weight:700; } dd { margin:0; color:var(--muted); }
+footer { border-top:1px solid var(--line); padding-top:16px; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+
+/* このページだけの決まり。共通の決まりはindex.htmlのものをtools/build_guide.pyが前に足す */
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em; background:var(--surface); border:1px solid var(--line); padding:1px 6px; overflow-wrap:anywhere; }
+figure img { border-radius:0; border:1px solid var(--line); }
+.pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid var(--line); font-size:15px; }
+.pager a { font-weight:700; text-decoration:none; background:var(--surface); border:1px solid var(--line); padding:8px 14px; }
+.pager a:hover { border-color:var(--accent); }
+.map svg { display:block; width:100%; height:auto; background:var(--surface); border:1px solid var(--line); }
+.sitenav{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin:0}.sitenav a{padding:3px 10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;font-weight:700}.sitenav a[aria-current]{background:var(--fg);border-color:var(--fg);color:var(--bg)}.sitenav a:focus-visible,.siteindex a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}.siteindex ul{list-style:none;padding:0;gap:10px}.siteindex li{background:var(--surface);border:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:2px}.siteindex li a{font-weight:700}.siteindex li span{font-size:14px;color:var(--muted)}.siteindex .note{font-size:14px;color:var(--muted);margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<div class="page">
+<nav class="sitenav" aria-label="ページの一覧"><a href="../">ボクセル工房</a><a href="../guide.html">てびき</a><a href="../minecraft.html">マインクラフトに置く</a><a href="../tried/" aria-current="page">マインクラフトで試してみた</a></nav>
+<header>
+  <p><a href="./">← マインクラフトで試してみた</a> (9 / 9)</p>
+  <h1>9. 自動畑と工房を作ってみた</h1>
+  <p class="lede">2026-12-06に、ボタン1回で収穫して、焼き芋とパンまで自動で作る畑と工房を、マインクラフトの中で作りました。できた物は、銅のゴーレムが倉庫へ運びます。うまくいかなかったことも、そのまま書いています。</p>
+</header>
+<section>
+  <h2>何を作ったか</h2>
+  <p>ボクセル工房の書き出しは使わず、ゲームの中で、Claudeと相談しながら組み立てた畑と工房です。コマンドで建てるデータパックはClaudeが書き、ゲームの中で何度も建て直して直しました。</p>
+  <p>畑のボタンを1回押すと、実った作物を水で流して集めます。ジャガイモは燻製器で焼き芋に、小麦はクラフターでパンにします。できた物は、銅のゴーレムが倉庫のチェストへ運びます。</p>
+  <figure><img src="../docs/public/images/mc-farm-done.jpg" width="1100" height="618" loading="lazy" alt="台の下に燻製器とクラフターがあり、手前で銅のゴーレムが、並んだ倉庫の木のチェストのそばに立っている"><figcaption>できあがった形です。高さ5の石の台の上が畑で、その下に燻製器やクラフターなどの機械があります。手前の倉庫へは、銅のゴーレムが運びます。</figcaption></figure>
+  <figure class="map"><svg viewBox="0 0 360 96" role="img" aria-label="流れの図。畑で水で流して収穫し、ホッパーで仕分け、燻製器とクラフターで焼き芋とパンにし、銅のゴーレムが倉庫へ運ぶ"><rect x="6" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="44" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">収穫</text><text x="44" y="62" text-anchor="middle" font-size="9" fill="var(--fg)">水で流す</text><path d="M85 48 h8 m-4 -4 l4 4 l-4 4" stroke="var(--accent)" stroke-width="1.6" fill="none"/><rect x="95" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="133" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">仕分け</text><text x="133" y="62" text-anchor="middle" font-size="9" fill="var(--fg)">ホッパー</text><path d="M174 48 h8 m-4 -4 l4 4 l-4 4" stroke="var(--accent)" stroke-width="1.6" fill="none"/><rect x="184" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="222" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">焼く・作る</text><text x="222" y="62" text-anchor="middle" font-size="8" fill="var(--fg)">燻製器・クラフター</text><path d="M263 48 h8 m-4 -4 l4 4 l-4 4" stroke="var(--accent)" stroke-width="1.6" fill="none"/><rect x="273" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="311" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">運ぶ</text><text x="311" y="62" text-anchor="middle" font-size="9" fill="var(--fg)">銅のゴーレム</text><text x="180" y="12" text-anchor="middle" font-size="9" fill="var(--fg)">ボタン1回 → 約5秒で水が引く</text><text x="180" y="90" text-anchor="middle" font-size="9" fill="var(--fg)">ジャガイモ → 焼き芋 / 小麦3個 → パン1個</text></svg><figcaption>作物が届くまでの流れです。台の上の畑から、台の下の機械、手前の倉庫へ進みます。</figcaption></figure>
+  <ul>
+    <li>自動にした工程は5つです (収穫・水を引く・仕分け・焼く/作る・運ぶ)。</li>
+    <li>ボタンを押してから、約5秒で水が自動で引きます。</li>
+    <li>小麦24個を流すと、パンが8個できました。</li>
+    <li>運ぶ係は、銅のゴーレム1体です。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>はじめの畑と、水が流れない問題</h2>
+  <p>畑は8列×6行です。奥の発射装置から水を出して作物を壊し、手前のホッパーで集めます。うまく流れるまでに、3回直しました。</p>
+  <figure><img src="../docs/public/images/mc-farm-first.jpg" width="1100" height="618" loading="lazy" alt="水が流れる畑の手前の草の上に、ニンジンと小麦が落ちている"><figcaption>1回目。水は流れましたが、作物がホッパーを越えて、手前の草の上まで押し出されました。ホッパーの手前に低い壁を置いて止めました。</figcaption></figure>
+  <figure><img src="../docs/public/images/mc-farm-wall.jpg" width="1100" height="618" loading="lazy" alt="上から見た水の張った畑。左右の石の壁の上に、小麦が1つずつ乗っている"><figcaption>2回目。作物は壊れるときに少し跳ねて、となりの壁の上に乗りました。畑と壁の間に、水が流れるすき間を1マスあけました。</figcaption></figure>
+  <figure><img src="../docs/public/images/mc-farm-dry.jpg" width="1100" height="618" loading="lazy" alt="作物が実った畑。水は奥の列と右のすき間だけを流れ、作物は残ったまま"><figcaption>3回目。水が畑を流れず、奥の列から右のすき間へ流れ込みました。すき間の床に、畑をしめらせる水路を置いていたのが原因です。</figcaption></figure>
+  <p>マインクラフトの水は、4マス以内にある「落ちる所」のほうへ流れます。下が水のマスも、落ちる所とみなされます。畑をしめらせる水路を、上がふさがった所 (手前の低い壁や、発射装置の下) に移しました。</p>
+  <figure><img src="../docs/public/images/mc-farm-flow.jpg" width="1100" height="618" loading="lazy" alt="上から見た畑。水が畑一面を手前へ流れていて、浮いた作物はない"><figcaption>4回目。水が畑一面を流れ、作物はすべて集まりました。</figcaption></figure>
+</section>
+
+<section>
+  <h2>ジャガイモを焼き芋に</h2>
+  <p>この世界 (平らな世界) は、地面の3段下が岩盤で、地下に機械を作れません。そこで畑ごと高さ5の台に上げ、台の下に機械を置きました。</p>
+  <p>集めた作物は、ホッパーで仕分けます。ジャガイモを18個と棒を1本ずつ入れておいたホッパーには、ジャガイモだけが入ります。毒のあるジャガイモは、ほかの作物といっしょに残りの入れ物へ流れました。</p>
+  <figure><img src="../docs/public/images/mc-farm-smoker.jpg" width="1100" height="618" loading="lazy" alt="石の台の下で燻製器に火がつき、手前に木のチェストがある"><figcaption>燻製器に火がつきました。はじめは燻製器の横から入れていて、ジャガイモが燃料の口に入ろうとして止まりました。焼く物は真上から入れます。</figcaption></figure>
+</section>
+
+<section>
+  <h2>小麦をパンに</h2>
+  <p>クラフターは、決めた形に材料がそろうと物を作るブロックです。上の段の3マスに小麦を入れて、パンを作ります。</p>
+  <figure><img src="../docs/public/images/mc-farm-crafter.jpg" width="1100" height="618" loading="lazy" alt="レッドストーントーチの真下にクラフターがあり、手前に木のチェストがある"><figcaption>はじめは、クラフターの下にホッパーを置いていました。ホッパーが材料の小麦を吸い出してしまい、パンができませんでした。下はたるに替えました。</figcaption></figure>
+</section>
+
+<section>
+  <h2>ガラスの水路は、やめた</h2>
+  <p>作物が流れていく様子を見せたくて、集める所をガラスの水路に替えてみました。うまくいかなかったので、元の形 (ホッパーの列) に戻しました。このとき足した「約5秒で水が自動で引く」しくみは残しました。</p>
+  <figure><img src="../docs/public/images/mc-farm-glass.jpg" width="1100" height="618" loading="lazy" alt="畑の手前のみぞに、ニンジンが1つ浮いたまま止まっている。奥にガラスの水路がある"><figcaption>流れが速く、見えるのはほんの一瞬でした。みぞの上で左右の流れがつり合うと、作物が浮いたまま止まりました。</figcaption></figure>
+  <figure><img src="../docs/public/images/mc-farm-burnout.jpg" width="1100" height="618" loading="lazy" alt="クラフターの画面。上の3マスに小麦が6個ずつ入り、右にパンが表示されている"><figcaption>クラフターに小麦が6・6・6とそろったまま、止まっていました。</figcaption></figure>
+  <p>仕分けの合図に使っていたレッドストーントーチが、焼き切れていました。トーチは3秒に8回以上つけ消しすると、しばらく消えたままになります。水路から作物が一度に届いて、その回数を超えていました。</p>
+</section>
+
+<section>
+  <h2>銅のゴーレムに運んでもらう</h2>
+  <p>銅のゴーレムは、銅のチェストから物を取り出して、木のチェストへ運びます。運ぶ先は、空のチェストか、同じ物が入ったチェストです。チェストを1つ開けるたびに、少し止まって中を見ます。</p>
+  <figure><img src="../docs/public/images/mc-farm-golem.jpg" width="1100" height="618" loading="lazy" alt="銅のゴーレムが、ふたの開いた木のチェストの前で、種を持って立っている"><figcaption>焼き芋と残りの作物を銅のチェストに入れ、手前に倉庫の木のチェストを6つ並べました。ゴーレムが種を運んでいるところです。</figcaption></figure>
+  <p>ゴーレムは、ワックスをぬった状態で呼び出しました。さびると、像になって動かなくなるためです。</p>
+</section>
+
+<section>
+  <h2>3マスそろったら焼く</h2>
+  <p>トーチの合図のままでは、小麦がまとめて届いたとき合図が足りず、何個か焼くと止まりました。そこで、クラフターに3マス分の小麦がそろったときだけ作るようにしました。</p>
+  <p>クラフターをコンパレーターで読むと、「使わない6マス」と「小麦の入ったマス」を足した数が出ます。3マスそろうと9です。9のときだけ、小麦を入れるのを止めて、作る合図を出します。</p>
+  <p>こうすると、小麦24個が、すべてパン8個になりました。クラフターを横向きにして、パンを横の銅のチェストに出すようにしたので、パンもゴーレムが倉庫へ運びます。</p>
+</section>
+
+<section>
+  <h2>わかったこと</h2>
+  <ul>
+    <li>水は、4マス以内の「落ちる所」へ流れます。下が水のマスも落ちる所になるので、畑をしめらせる水路は上をふさいで隠します。</li>
+    <li>作物は壊れるときに跳ねて、となりの壁に乗ります。壁との間に、水が流れるすき間をあけます。</li>
+    <li>燻製器やかまどに焼く物を入れるのは、真上からです。横から入れると、燃料の口に入ります。</li>
+    <li>クラフターの下にホッパーを置くと、材料を吸い出します。できた物は、クラフターが向いている先の入れ物へ直接出ます。</li>
+    <li>レッドストーントーチは、3秒に8回以上つけ消しすると焼き切れます。</li>
+    <li>銅のゴーレムは、ワックスをぬって呼ぶと、さびて止まりません。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>試した環境</h2>
+  <ul>
+    <li>マインクラフトJava版26.3の、ひとりで遊ぶモードです。平らな地面だけのワールドに建てました。</li>
+    <li>試した日は2026-12-06です。写真は、どれもこの日のゲーム画面です。</li>
+    <li>建てるためのデータパックは、配っていません。銅のゴーレムを使うので、26.3より前の版では、このままでは動きません。</li>
+  </ul>
+</section>
+
+<nav class="pager" aria-label="試した記録の移動">
+  <a href="../tried/water.html">← 前: 8. 山の上から水を流してみた</a>
+  <a href="./">試してみた一覧 →</a>
+</nav>
+
+<section class="siteindex">
+  <h2>ページの一覧</h2>
+  <ul>
+    <li><a href="../">ボクセル工房</a><span>文字・画像・風景を、ブロックの立体にする道具です。</span></li>
+    <li><a href="../guide.html">てびき</a><span>使い方と、できること・できないことの説明です。</span></li>
+    <li><a href="../minecraft.html">マインクラフトに置く</a><span>作った立体を、マインクラフトのワールドに置く手順です。</span></li>
+    <li><a href="../tried/">マインクラフトで試してみた</a><span>本物のマインクラフトに置いて確かめた、写真つきの記録です。</span></li>
+  </ul>
+  <p class="note">このサイトではアクセス解析にGoogleアナリティクスとクッキーを使っています (<a href="../guide.html#analytics">くわしく</a>)。</p>
+</section>
+
+<footer>
+  <span>このページの写真は、マインクラフトの画面を撮ったものです。</span>
+  <span>ボクセル工房は、Minecraft の公式の製品ではありません。Mojang や Microsoft とは関係ありません。</span>
+</footer>
+</div>
+</body>
+</html>
