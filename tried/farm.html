@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ボクセル工房とは別に、マインクラフトの中で組み立てた自動の畑と工房の記録です。水で収穫し、焼き芋とパンを作り、銅のゴーレムが倉庫へ運びます。">
+<meta name="description" content="ボクセル工房とは別に、マインクラフトの中で組み立てた自動の畑と工房の記録です。水で収穫し、ふかし芋とパンを作り、銅のゴーレムが倉庫へ運びます。">
 <link rel="canonical" href="https://fu-yu.github.io/voxel-maker/tried/farm.html">
 <link rel="icon" href="../docs/public/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../docs/public/images/apple-touch-icon.png">
@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="ボクセル工房">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="9. 自動畑と工房を作ってみた — ボクセル工房">
-<meta property="og:description" content="ボクセル工房とは別に、マインクラフトの中で組み立てた自動の畑と工房の記録です。水で収穫し、焼き芋とパンを作り、銅のゴーレムが倉庫へ運びます。">
+<meta property="og:description" content="ボクセル工房とは別に、マインクラフトの中で組み立てた自動の畑と工房の記録です。水で収穫し、ふかし芋とパンを作り、銅のゴーレムが倉庫へ運びます。">
 <meta property="og:url" content="https://fu-yu.github.io/voxel-maker/tried/farm.html">
 <meta property="og:image" content="https://fu-yu.github.io/voxel-maker/docs/public/images/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -97,14 +97,14 @@ figure img { border-radius:0; border:1px solid var(--line); }
 <header>
   <p><a href="./">← マインクラフトで試してみた</a> (9 / 9)</p>
   <h1>9. 自動畑と工房を作ってみた</h1>
-  <p class="lede">2026-12-06に、ボタン1回で収穫して、焼き芋とパンまで自動で作る畑と工房を、マインクラフトの中で作りました。できた物は、銅のゴーレムが倉庫へ運びます。うまくいかなかったことも、そのまま書いています。</p>
+  <p class="lede">2026-12-06に、ボタン1回で収穫して、ふかし芋とパンまで自動で作る畑と工房を、マインクラフトの中で作りました。できた物は、銅のゴーレムが倉庫へ運びます。うまくいかなかったことも、そのまま書いています。</p>
 </header>
 <section>
   <h2>何を作ったか</h2>
   <p>ボクセル工房の書き出しは使わず、ゲームの中で、Claudeと相談しながら組み立てた畑と工房です。コマンドで建てるデータパックはClaudeが書き、ゲームの中で何度も建て直して直しました。</p>
-  <p>畑のボタンを1回押すと、実った作物を水で流して集めます。ジャガイモは燻製器で焼き芋に、小麦はクラフターでパンにします。できた物は、銅のゴーレムが倉庫のチェストへ運びます。</p>
+  <p>畑のボタンを1回押すと、実った作物を水で流して集めます。ジャガイモは燻製器でふかし芋 (ゲームでの名前はベイクドポテト) に、小麦はクラフターでパンにします。できた物は、銅のゴーレムが倉庫のチェストへ運びます。</p>
   <figure><img src="../docs/public/images/mc-farm-done.jpg" width="1100" height="618" loading="lazy" alt="台の下に燻製器とクラフターがあり、手前で銅のゴーレムが、並んだ倉庫の木のチェストのそばに立っている"><figcaption>できあがった形です。高さ5の石の台の上が畑で、その下に燻製器やクラフターなどの機械があります。手前の倉庫へは、銅のゴーレムが運びます。</figcaption></figure>
-  <figure class="map"><svg viewBox="0 0 360 96" role="img" aria-label="流れの図。畑で水で流して収穫し、ホッパーで仕分け、燻製器とクラフターで焼き芋とパンにし、銅のゴーレムが倉庫へ運ぶ"><rect x="6" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="44" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">収穫</text><text x="44" y="62" text-anchor="middle" font-size="9" fill="var(--fg)">水で流す</text><path d="M85 48 h8 m-4 -4 l4 4 l-4 4" stroke="var(--accent)" stroke-width="1.6" fill="none"/><rect x="95" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="133" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">仕分け</text><text x="133" y="62" text-anchor="middle" font-size="9" fill="var(--fg)">ホッパー</text><path d="M174 48 h8 m-4 -4 l4 4 l-4 4" stroke="var(--accent)" stroke-width="1.6" fill="none"/><rect x="184" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="222" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">焼く・作る</text><text x="222" y="62" text-anchor="middle" font-size="8" fill="var(--fg)">燻製器・クラフター</text><path d="M263 48 h8 m-4 -4 l4 4 l-4 4" stroke="var(--accent)" stroke-width="1.6" fill="none"/><rect x="273" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="311" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">運ぶ</text><text x="311" y="62" text-anchor="middle" font-size="9" fill="var(--fg)">銅のゴーレム</text><text x="180" y="12" text-anchor="middle" font-size="9" fill="var(--fg)">ボタン1回 → 約5秒で水が引く</text><text x="180" y="90" text-anchor="middle" font-size="9" fill="var(--fg)">ジャガイモ → 焼き芋 / 小麦3個 → パン1個</text></svg><figcaption>作物が届くまでの流れです。台の上の畑から、台の下の機械、手前の倉庫へ進みます。</figcaption></figure>
+  <figure class="map"><svg viewBox="0 0 360 96" role="img" aria-label="流れの図。畑で水で流して収穫し、ホッパーで仕分け、燻製器とクラフターでふかし芋とパンにし、銅のゴーレムが倉庫へ運ぶ"><rect x="6" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="44" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">収穫</text><text x="44" y="62" text-anchor="middle" font-size="9" fill="var(--fg)">水で流す</text><path d="M85 48 h8 m-4 -4 l4 4 l-4 4" stroke="var(--accent)" stroke-width="1.6" fill="none"/><rect x="95" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="133" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">仕分け</text><text x="133" y="62" text-anchor="middle" font-size="9" fill="var(--fg)">ホッパー</text><path d="M174 48 h8 m-4 -4 l4 4 l-4 4" stroke="var(--accent)" stroke-width="1.6" fill="none"/><rect x="184" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="222" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">焼く・作る</text><text x="222" y="62" text-anchor="middle" font-size="8" fill="var(--fg)">燻製器・クラフター</text><path d="M263 48 h8 m-4 -4 l4 4 l-4 4" stroke="var(--accent)" stroke-width="1.6" fill="none"/><rect x="273" y="22" width="76" height="52" rx="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1"/><text x="311" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">運ぶ</text><text x="311" y="62" text-anchor="middle" font-size="9" fill="var(--fg)">銅のゴーレム</text><text x="180" y="12" text-anchor="middle" font-size="9" fill="var(--fg)">ボタン1回 → 約5秒で水が引く</text><text x="180" y="90" text-anchor="middle" font-size="9" fill="var(--fg)">ジャガイモ → ふかし芋 / 小麦3個 → パン1個</text></svg><figcaption>作物が届くまでの流れです。台の上の畑から、台の下の機械、手前の倉庫へ進みます。</figcaption></figure>
   <ul>
     <li>自動にした工程は5つです (収穫・水を引く・仕分け・焼く/作る・運ぶ)。</li>
     <li>ボタンを押してから、約5秒で水が自動で引きます。</li>
@@ -124,7 +124,7 @@ figure img { border-radius:0; border:1px solid var(--line); }
 </section>
 
 <section>
-  <h2>ジャガイモを焼き芋に</h2>
+  <h2>ジャガイモをふかし芋に</h2>
   <p>この世界 (平らな世界) は、地面の3段下が岩盤で、地下に機械を作れません。そこで畑ごと高さ5の台に上げ、台の下に機械を置きました。</p>
   <p>集めた作物は、ホッパーで仕分けます。ジャガイモを18個と棒を1本ずつ入れておいたホッパーには、ジャガイモだけが入ります。毒のあるジャガイモは、ほかの作物といっしょに残りの入れ物へ流れました。</p>
   <figure><img src="../docs/public/images/mc-farm-smoker.jpg" width="1100" height="618" loading="lazy" alt="石の台の下で燻製器に火がつき、手前に木のチェストがある"><figcaption>燻製器に火がつきました。はじめは燻製器の横から入れていて、ジャガイモが燃料の口に入ろうとして止まりました。焼く物は真上から入れます。</figcaption></figure>
@@ -147,7 +147,7 @@ figure img { border-radius:0; border:1px solid var(--line); }
 <section>
   <h2>銅のゴーレムに運んでもらう</h2>
   <p>銅のゴーレムは、銅のチェストから物を取り出して、木のチェストへ運びます。運ぶ先は、空のチェストか、同じ物が入ったチェストです。チェストを1つ開けるたびに、少し止まって中を見ます。</p>
-  <figure><img src="../docs/public/images/mc-farm-golem.jpg" width="1100" height="618" loading="lazy" alt="銅のゴーレムが、ふたの開いた木のチェストの前で、種を持って立っている"><figcaption>焼き芋と残りの作物を銅のチェストに入れ、手前に倉庫の木のチェストを6つ並べました。ゴーレムが種を運んでいるところです。</figcaption></figure>
+  <figure><img src="../docs/public/images/mc-farm-golem.jpg" width="1100" height="618" loading="lazy" alt="銅のゴーレムが、ふたの開いた木のチェストの前で、種を持って立っている"><figcaption>ふかし芋と残りの作物を銅のチェストに入れ、手前に倉庫の木のチェストを6つ並べました。ゴーレムが種を運んでいるところです。</figcaption></figure>
   <p>ゴーレムは、ワックスをぬった状態で呼び出しました。さびると、像になって動かなくなるためです。</p>
 </section>
 
